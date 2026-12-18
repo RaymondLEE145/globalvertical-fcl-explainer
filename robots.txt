@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://raymondlee145.github.io
+Sitemap: https://raymondlee145.github.io/globalvertical-fcl-explainer/sitemap.xml
