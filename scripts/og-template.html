@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1200, initial-scale=1" />
+    <title>GlobalVertical FCL explainer — Open Graph card</title>
+    <style>
+      @font-face {
+        font-family: 'Manrope Local';
+        src: url('../app/fonts/Manrope-Variable.woff2') format('woff2');
+        font-weight: 200 800;
+        font-style: normal;
+        font-display: block;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        overflow: hidden;
+        background: #f8faf6;
+      }
+
+      body {
+        font-family: 'Manrope Local', 'Segoe UI', Arial, sans-serif;
+        color: #0b2238;
+      }
+
+      .og {
+        position: relative;
+        display: flex;
+        gap: 46px;
+        width: 1200px;
+        height: 630px;
+        padding: 44px 52px 40px 62px;
+        overflow: hidden;
+        background:
+          radial-gradient(760px 480px at 88% -16%, rgba(17, 163, 145, 0.18), transparent 63%),
+          radial-gradient(620px 420px at -6% 106%, rgba(200, 120, 22, 0.11), transparent 60%),
+          linear-gradient(135deg, #fcfbf7 0%, #f4f8f4 58%, #edf6f2 100%);
+      }
+
+      .og::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(11, 34, 56, 0.11) 1px, transparent 1.3px);
+        background-size: 22px 22px;
+        opacity: 0.3;
+        -webkit-mask-image: linear-gradient(120deg, transparent 0%, #000 50%, transparent 90%);
+        mask-image: linear-gradient(120deg, transparent 0%, #000 50%, transparent 90%);
+        pointer-events: none;
+      }
+
+      .left {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        width: 650px;
+        min-width: 0;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+      }
+
+      .brand-img {
+        display: block;
+        width: 194px;
+        height: auto;
+      }
+
+      .eyebrow {
+        margin-top: 16px;
+        color: #0a6f63;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.17em;
+        line-height: 1.3;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 10px 0 0;
+        color: #071a2a;
+        font-size: 82px;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        line-height: 0.98;
+      }
+
+      h1 em {
+        position: relative;
+        color: #0b2238;
+        font-style: normal;
+      }
+
+      h1 em::after {
+        content: '';
+        position: absolute;
+        right: 2px;
+        bottom: 3px;
+        left: 4px;
+        height: 7px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #11a391, rgba(17, 163, 145, 0.18));
+      }
+
+      .terms {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 19px;
+        color: #2f4d64;
+        font-size: 25px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+        white-space: nowrap;
+      }
+
+      .terms b {
+        color: #0b2238;
+        font-weight: 800;
+      }
+
+      .terms .with {
+        margin-inline: 3px;
+        color: #6b7c8c;
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .terms .scope {
+        padding: 5px 12px 6px;
+        border-radius: 999px;
+        background: #0b2238;
+        color: #fff;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+      }
+
+      .lede {
+        max-width: 565px;
+        margin: 20px 0 0;
+        color: #3c5367;
+        font-size: 21px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        line-height: 1.48;
+      }
+
+      .bottom {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: auto;
+        color: #536578;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+
+      .bottom .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #11a391;
+        box-shadow: 0 0 0 4px rgba(17, 163, 145, 0.14);
+      }
+
+      .bottom .sep {
+        opacity: 0.5;
+      }
+
+      .card {
+        position: relative;
+        flex: 0 0 404px;
+        width: 404px;
+        height: 546px;
+        overflow: hidden;
+        padding: 32px 30px 28px;
+        border-radius: 34px;
+        background:
+          radial-gradient(380px 330px at 96% -8%, rgba(52, 191, 174, 0.36), transparent 68%),
+          linear-gradient(155deg, #071a2a 0%, #0b2238 46%, #103c55 100%);
+        box-shadow:
+          0 32px 55px -30px rgba(7, 26, 42, 0.75),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+
+      .card::before {
+        content: '';
+        position: absolute;
+        top: -110px;
+        right: -100px;
+        width: 300px;
+        height: 300px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 50%;
+      }
+
+      .card::after {
+        content: '';
+        position: absolute;
+        top: -50px;
+        right: -40px;
+        width: 180px;
+        height: 180px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+      }
+
+      .card-eyebrow {
+        position: relative;
+        z-index: 1;
+        color: #8de1d4;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        line-height: 1.4;
+        text-transform: uppercase;
+      }
+
+      .card-title {
+        position: relative;
+        z-index: 1;
+        margin-top: 10px;
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.1;
+      }
+
+      .rows {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        margin-top: 21px;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.13);
+      }
+
+      .flag {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 30px;
+        overflow: hidden;
+        border-radius: 5px;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+      }
+
+      .flag svg {
+        display: block;
+        width: 42px;
+        height: 28px;
+      }
+
+      .row-copy {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .country {
+        display: block;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+
+      .hook {
+        display: block;
+        margin-top: 2px;
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+
+      .num {
+        flex: none;
+        color: #8de1d4;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .route {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .route .node {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 30px;
+        height: 22px;
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #9de9dd;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .route .node--end {
+        background: #11a391;
+        color: #042b26;
+      }
+
+      .route .rail {
+        position: relative;
+        flex: 1 1 auto;
+        height: 2px;
+        border-radius: 999px;
+        background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.38) 0 5px, transparent 5px 11px);
+      }
+
+      .route .rail i {
+        position: absolute;
+        top: 50%;
+        width: 8px;
+        height: 8px;
+        border: 2px solid #0b2238;
+        border-radius: 50%;
+        background: #f0b24b;
+        transform: translate(-50%, -50%);
+      }
+
+      .card-footer {
+        position: absolute;
+        right: 30px;
+        bottom: 24px;
+        left: 30px;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        line-height: 1.4;
+        text-transform: uppercase;
+      }
+
+      .card-footer b {
+        color: #fff;
+        font-weight: 800;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="og">
+      <div class="left">
+        <div class="brand">
+          <img class="brand-img" src="../public/brand/globalvertical-logo.png" alt="GlobalVertical" />
+        </div>
+
+        <div class="eyebrow">FCL responsibility simulator</div>
+        <h1>FCL Shipping<br /><em>Explained</em></h1>
+        <div class="terms">
+          <b>EXW</b><span>·</span><b>FOB</b><span>·</span><b>CIF</b>
+          <span class="with">with</span>
+          <b class="scope">DAP &amp; DDP</b>
+        </div>
+        <p class="lede">
+          See who acts, who pays and where risk changes hands at every step — from China to Canada, the United States and
+          Australia.
+        </p>
+        <div class="bottom">
+          <span class="dot"></span>
+          <span>global-vertical.com</span>
+          <span class="sep">·</span>
+          <span>Interactive FCL guide</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-eyebrow">One container · three destinations</div>
+        <div class="card-title">Every handoff,<br />in plain English.</div>
+
+        <div class="rows">
+          <div class="row">
+            <span class="flag">
+              <svg viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="16" rx="2" fill="#fff" />
+                <path d="M0 2a2 2 0 0 1 2-2h3.5v16H2a2 2 0 0 1-2-2V2ZM18.5 0H22a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3.5V0Z" fill="#d52b1e" />
+                <path d="m12 3.2.9 2 1.8-1-.5 2.2 1.9-.3-.9 1.4.8 1-2.5.6.4 1.6-1.5-.7v2.2h-.8V9.9L10 10.6l.4-1.6-2.5-.6.8-1-.9-1.4 1.9.3-.5-2.2 1.8 1 .9-2Z" fill="#d52b1e" />
+              </svg>
+            </span>
+            <span class="row-copy">
+              <span class="country">Canada</span>
+              <span class="hook">CARM authorization before arrival</span>
+            </span>
+            <span class="num">01</span>
+          </div>
+          <div class="row">
+            <span class="flag">
+              <svg viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="16" rx="2" fill="#fff" />
+                <path d="M0 0h24v1.23H0zM0 2.46h24v1.23H0zM0 4.92h24v1.23H0zM0 7.38h24v1.23H0zM0 9.84h24v1.23H0zM0 12.3h24v1.23H0zM0 14.76h24v1.23H0z" fill="#b22234" />
+                <path d="M0 2a2 2 0 0 1 2-2h7.8v8.6H0V2Z" fill="#3c3b6e" />
+                <g fill="#fff">
+                  <circle cx="1.6" cy="1.5" r=".38" /><circle cx="3.5" cy="1.5" r=".38" /><circle cx="5.4" cy="1.5" r=".38" /><circle cx="7.3" cy="1.5" r=".38" />
+                  <circle cx="2.5" cy="2.9" r=".38" /><circle cx="4.4" cy="2.9" r=".38" /><circle cx="6.3" cy="2.9" r=".38" />
+                  <circle cx="1.6" cy="4.3" r=".38" /><circle cx="3.5" cy="4.3" r=".38" /><circle cx="5.4" cy="4.3" r=".38" /><circle cx="7.3" cy="4.3" r=".38" />
+                  <circle cx="2.5" cy="5.7" r=".38" /><circle cx="4.4" cy="5.7" r=".38" /><circle cx="6.3" cy="5.7" r=".38" />
+                  <circle cx="1.6" cy="7.1" r=".38" /><circle cx="3.5" cy="7.1" r=".38" /><circle cx="5.4" cy="7.1" r=".38" /><circle cx="7.3" cy="7.1" r=".38" />
+                </g>
+              </svg>
+            </span>
+            <span class="row-copy">
+              <span class="country">United States</span>
+              <span class="hook">ISF 10+2, 24 hours before loading</span>
+            </span>
+            <span class="num">02</span>
+          </div>
+          <div class="row">
+            <span class="flag">
+              <svg viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="16" rx="2" fill="#0b2e6b" />
+                <path d="M0 0h11.4v7.6H0z" fill="#0b2e6b" />
+                <path d="M0 3.6h11.4M5.7 0v7.6" stroke="#fff" stroke-width="1.5" />
+                <path d="M0 3.6h11.4M5.7 0v7.6" stroke="#d52b1e" stroke-width=".6" />
+                <path d="M0 0l11.4 7.6M11.4 0 0 7.6" stroke="#fff" stroke-width="1.2" />
+                <path d="M0 0l11.4 7.6M11.4 0 0 7.6" stroke="#d52b1e" stroke-width=".45" />
+                <path d="m12 11.2.9.55-.5 1.05 1.2-.28-.25 1.02 1.1.25-1.42.62.12 1.15-.81-.5-.34.95-.34-.95-.81.5.12-1.15-1.42-.62 1.1-.25-.25-1.02 1.2.28-.5-1.05.9-.55Z" fill="#fff" />
+                <g fill="#fff">
+                  <circle cx="18.3" cy="4" r=".75" /><circle cx="20" cy="6.8" r=".6" /><circle cx="18.4" cy="10.2" r=".75" />
+                  <circle cx="16.2" cy="6.4" r=".55" /><circle cx="21.4" cy="9.4" r=".45" />
+                </g>
+              </svg>
+            </span>
+            <span class="row-copy">
+              <span class="country">Australia</span>
+              <span class="hook">DAFF biosecurity after customs release</span>
+            </span>
+            <span class="num">03</span>
+          </div>
+        </div>
+
+        <div class="route">
+          <span class="node">CN</span>
+          <span class="rail"><i style="left: 33%"></i><i style="left: 66%"></i></span>
+          <span class="node node--end">DEST</span>
+        </div>
+
+        <div class="card-footer">
+          <span><b>EXW · FOB · CIF</b> × DAP &amp; DDP</span>
+          <span>GlobalVertical</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

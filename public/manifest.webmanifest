@@ -1,0 +1,32 @@
+{
+  "name": "GlobalVertical FCL Shipping Guide",
+  "short_name": "GV FCL Guide",
+  "description": "An interactive FCL responsibility walkthrough from China to Canada, the United States and Australia.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBFAF6",
+  "theme_color": "#0B2238",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "business",
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

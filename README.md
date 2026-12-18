@@ -4,6 +4,9 @@ A full-screen, interactive FCL responsibility experience for overseas customers 
 
 The design intentionally keeps the main screen minimal: the animation, four selectors, responsibility rail, transport controls and step timeline fill the first viewport. Long-form detail, the complete step breakdown, document checklist and DAP/DDP comparison live in on-demand drawers so the customer can watch first and read only when they want to.
 
+**Live site:** <https://raymondlee145.github.io/globalvertical-fcl-explainer/>  
+**Source repository:** <https://github.com/RaymondLEE145/globalvertical-fcl-explainer>
+
 ## What is in this build
 
 - **Immersive flow experience** — a full-viewport animated logistics journey with China factory, GlobalVertical warehouse, container loading, seal lock, port crane, vessel, customs gate and destination map.
@@ -57,22 +60,34 @@ npm run typecheck     # strict TypeScript, no emit
 npm run verify        # typecheck + production build
 npm run smoke         # browser verification suite against a running server
 npm run assets        # regenerate icons, favicon, manifest and OG image
+npm run build:pages   # static export to out/ for GitHub Pages
+npm run publish:github # upload source to main and out/ to gh-pages via GitHub API
 ```
 
-The smoke suite uses the installed Edge/Chrome through `playwright-core` and accepts `PREVIEW_URL` for a different base URL. Start the production server first (default expected URL is `http://127.0.0.1:3417/`):
+The smoke suite uses the installed Edge/Chrome through `playwright-core` and accepts `PREVIEW_URL` for a different base URL. Start the production server first (default expected URL is `http://127.0.0.1:3417/`), or test the deployed site:
 
 ```bash
 PREVIEW_URL=http://127.0.0.1:3417/ npm run smoke
+PREVIEW_URL=https://raymondlee145.github.io/globalvertical-fcl-explainer/ npm run smoke
+```
+
+To preview the static GitHub Pages export locally after `npm run build:pages`:
+
+```bash
+node tests/pages-preview-server.mjs
+# http://127.0.0.1:4180/globalvertical-fcl-explainer/
 ```
 
 ## Environment variables
 
-| Variable | Purpose | Default |
+| Variable | Purpose | Default / build script value |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Origin used for canonical, Open Graph, structured data and the footer domain | `https://www.global-vertical.com` |
-| `NEXT_PUBLIC_CANONICAL_PATH` | Canonical path of this page on the production domain | `/fcl-shipping-explained` |
+| `NEXT_PUBLIC_SITE_URL` | Origin used for canonical, Open Graph, structured data and the footer domain | `https://www.global-vertical.com`; GitHub Pages script uses `https://raymondlee145.github.io` |
+| `NEXT_PUBLIC_CANONICAL_PATH` | Canonical path of this page on the production domain | `/fcl-shipping-explained`; GitHub Pages script uses `/globalvertical-fcl-explainer` |
+| `NEXT_PUBLIC_BASE_PATH` | Sub-path for static export (set automatically by `npm run build:pages`) | empty for Vercel/local; `/globalvertical-fcl-explainer` on GitHub Pages |
+| `GITHUB_PAGES` | Enables `output: 'export'`, `trailingSlash`, unoptimized images and the base path in `next.config.mjs` | set to `true` by `npm run build:pages` |
 
-For a real deployment, set `NEXT_PUBLIC_SITE_URL` to the deployed origin (for example a Vercel project URL) and set `NEXT_PUBLIC_CANONICAL_PATH=/` if the app is served from the root. The share dialog always uses the live browser origin, so shared URLs work on local previews and on any deployment.
+For Vercel or another host with a root deployment, set `NEXT_PUBLIC_SITE_URL` to the deployed origin and set `NEXT_PUBLIC_CANONICAL_PATH=/`. For GitHub Pages, `npm run build:pages` supplies the correct origin, canonical path and base path automatically. The share dialog always uses the live browser origin, so shared URLs work on local previews and on any deployment.
 
 ## How the experience works
 
@@ -187,8 +202,9 @@ public/
   brand/, icons/, favicon.ico, apple-touch-icon.png, og-image.png, manifest.webmanifest
 scripts/
   generate-assets.mjs, og-template.html
+  build-pages.mjs, publish-github.mjs
 tests/
-  smoke.mjs
+  smoke.mjs, pages-preview-server.mjs
 docs/
   preview-desktop.png, preview-mobile.png
 ```
@@ -198,8 +214,9 @@ docs/
 On the delivered build (Windows, Node 24.22, npm 11.19, Edge headless through Playwright Core):
 
 - `npm run typecheck` — **passed** (strict TypeScript, 0 errors)
-- `npm run build` — **passed** (Next.js 14.2.35 production build, static routes generated)
-- `npm run smoke` — **23/23 checks passed**, covering:
+- `npm run verify` — **passed** (normal production build and static route generation)
+- `npm run build:pages` — **passed** (static export with base-path-aware metadata and assets)
+- `npm run smoke` against the live GitHub Pages URL — **23/23 checks passed**, covering:
   - authentic logo load and English H1/meta
   - full interface fitting the 1440×900 and 390×844 first viewports
   - no horizontal overflow at 360, 390, 768, 1024 and 1440px
@@ -219,15 +236,33 @@ The WebGL 3D scene was also exercised in headless Edge with SwiftShader; it is d
 
 ## Deployment
 
-This folder is Vercel-ready (Next.js framework detection, `vercel.json`, env example, production start script).
+### Live GitHub Pages deployment
 
-**External deployment status in this environment:** no Vercel/Netlify CLI login or `VERCEL_TOKEN` / `NETLIFY_AUTH_TOKEN` was present in the execution environment, so an external deployment could not be created from here. The production build was verified locally and is being served as the preview at:
+The site is deployed from the existing GitHub account **RaymondLEE145** (the account already used by the other projects in this workspace):
 
-```text
-http://127.0.0.1:3417/
+- **Live URL:** <https://raymondlee145.github.io/globalvertical-fcl-explainer/>
+- **Repository:** <https://github.com/RaymondLEE145/globalvertical-fcl-explainer>
+- **Source branch:** `main`
+- **Published site branch:** `gh-pages` (contents of `out/` plus `.nojekyll`)
+- **Pages settings:** Deploy from a branch → `gh-pages` → `/ (root)`
+
+The static export uses the project-page base path `/globalvertical-fcl-explainer`. All scripts, styles, logos, icons, manifest and metadata are generated with that path. `next.config.mjs` switches to static export mode only when `GITHUB_PAGES=true`; normal `npm run build` remains a regular Next.js build for Vercel or a Node host.
+
+To rebuild and republish after a change (requires git and a logged-in `gh` CLI, or `GITHUB_TOKEN` with repo access):
+
+```bash
+npm run build:pages
+npm run smoke                  # use PREVIEW_URL=... for a non-default target
+npm run publish:github         # uploads main + gh-pages and verifies Pages status
 ```
 
-**One-command deployment entry (with a Vercel account/token):**
+`npm run publish:github` uses the GitHub REST API, so it also works where direct `git push` to github.com is blocked. It reads the token from `GITHUB_TOKEN` or `gh auth token`. Set `GITHUB_OWNER` / `GITHUB_REPO` to target another repository, or pass `--pages-only` / `--source-only`.
+
+The GitHub Pages static site was verified against the live URL with the same 23-check browser suite as the local build: all 36 lanes, selector and rail interactions, CARM/ISF/DAFF placement, language/meta checks, mobile and desktop layouts, voice controls, drawers, keyboard controls and fallback modes pass.
+
+### Vercel / Netlify alternative
+
+This folder is also Vercel-ready (Next.js framework detection, `vercel.json`, env example, production start script). One-command deployment with a Vercel account/token:
 
 ```bash
 VERCEL_TOKEN=<your-token> npx vercel@latest deploy --prod --yes
@@ -239,7 +274,7 @@ or, after `npx vercel@latest login`:
 npm run deploy
 ```
 
-When deploying, set `NEXT_PUBLIC_SITE_URL` to the assigned production origin and, if serving from the root, `NEXT_PUBLIC_CANONICAL_PATH=/`. Netlify alternative: connect the repository to Netlify with build command `npm run build` and rely on its Next.js runtime, or use `npx netlify-cli deploy --build --prod` after `npx netlify-cli login`.
+When deploying to Vercel, set `NEXT_PUBLIC_SITE_URL` to the assigned production origin and, if serving from the root, `NEXT_PUBLIC_CANONICAL_PATH=/`. Netlify alternative: connect the repository to Netlify with build command `npm run build` and rely on its Next.js runtime, or use `npx netlify-cli deploy --build --prod` after `npx netlify-cli login`.
 
 ## Notes and boundaries
 
